@@ -11,7 +11,7 @@ import { FitModeToggle } from '#/components/FitModeToggle'
 import { GapColorPicker } from '#/components/GapColorPicker'
 import { ThumbnailStrip } from '#/components/ThumbnailStrip'
 import { useToast } from '#/hooks/useToast'
-import { type Cell, drawImageToCell, type FitMode } from '#/lib/draw'
+import { drawImageToCell, type FitMode, getCells } from '#/lib/draw'
 import { type ImageItem, isImageFile, loadImageFromFile } from '#/lib/file'
 
 import './index.css'
@@ -480,60 +480,4 @@ export function App() {
       <div id="toasts" ref={containerRef}></div>
     </main>
   )
-}
-
-// ---------- Layout: cell rects for n images ----------
-// Returns array of {x,y,w,h} in cover coordinates, one per image (may be fewer
-// than total cells when n is odd on a grid — e.g. 5 in 3×2 leaves one blank).
-function getCells(n: number, gapWidth: number): Cell[] {
-  const W = COVER_W,
-    H = COVER_H
-
-  // Build raw grid cells, then inset each by G/2 on shared edges.
-  // Outer edges are not inset (no outer margin).
-  let cols: number
-  let rows: number
-  let raw: (Cell & { col: number; row: number })[] = []
-
-  if (n <= 1) {
-    return [{ x: 0, y: 0, w: W, h: H }]
-  } else if (n === 2) {
-    cols = 2
-    rows = 1
-  } else if (n === 3) {
-    cols = 3
-    rows = 1
-  } else if (n === 4) {
-    cols = 2
-    rows = 2
-  } else {
-    cols = 3
-    rows = 2 // 5 or 6
-  }
-
-  // Raw equal cells
-  const cw = W / cols
-  const ch = H / rows
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      raw.push({ x: c * cw, y: r * ch, w: cw, h: ch, col: c, row: r })
-    }
-  }
-
-  // For 5 images, drop the last cell (bottom-right) — leave blank.
-  if (n === 5) raw = raw.slice(0, 5)
-
-  // Inset each cell by G/2 on edges shared with a neighbor.
-  return raw.map((cell) => {
-    const left = cell.col > 0 ? gapWidth / 2 : 0
-    const right = cell.col < cols - 1 ? gapWidth / 2 : 0
-    const top = cell.row > 0 ? gapWidth / 2 : 0
-    const bottom = cell.row < rows - 1 ? gapWidth / 2 : 0
-    return {
-      x: cell.x + left,
-      y: cell.y + top,
-      w: cell.w - left - right,
-      h: cell.h - top - bottom,
-    }
-  })
 }

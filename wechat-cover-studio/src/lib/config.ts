@@ -19,6 +19,7 @@ export const config = {
     '#6ff1a3',
     '#7a7c88',
     '#bfbfbf',
+    'aliceblue',
     '#c1cbcc',
     '#c6c9d8',
     '#d6d5da',
