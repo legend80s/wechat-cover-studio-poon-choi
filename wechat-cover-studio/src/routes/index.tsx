@@ -462,7 +462,11 @@ export function App() {
         <div className="mbs-5 gap-3 flex items-center justify-between">
           <div>
             {(items.length === 2 || items.length === 3) && (
-              <LayoutPicker value={layout} onChange={setLayout} />
+              <LayoutPicker
+                nCells={items.length}
+                value={layout}
+                onChange={setLayout}
+              />
             )}
           </div>
           <div className="mbs-5 gap-3 flex items-center justify-end">
