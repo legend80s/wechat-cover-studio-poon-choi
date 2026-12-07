@@ -1,3 +1,4 @@
+import type { Layout } from '#/components/LayoutPicker'
 import { config } from './config'
 
 const { COVER_W, COVER_H } = config
@@ -84,7 +85,7 @@ function drawCover(
 // ---------- Layout: cell rects for n images ----------
 // Returns array of {x,y,w,h} in cover coordinates, one per image (may be fewer
 // than total cells when n is odd on a grid — e.g. 5 in 3×2 leaves one blank).
-export function getCells(n: number, gapWidth: number): Cell[] {
+export function getCells(n: number, gapWidth: number, layout: Layout): Cell[] {
   const W = COVER_W,
     H = COVER_H
 
@@ -97,11 +98,50 @@ export function getCells(n: number, gapWidth: number): Cell[] {
   if (n <= 1) {
     return [{ x: 0, y: 0, w: W, h: H }]
   } else if (n === 2) {
-    cols = 2
-    rows = 1
+    // cols = 2
+    // rows = 1
+    if (layout === 'side-by-side') {
+      cols = 2
+      rows = 1
+      // const w = W / 2
+      // return [
+      //   { x: 0, y: 0, w, h: H },
+      //   { x: w, y: 0, w, h: H },
+      // ]
+    } else {
+      cols = 1
+      rows = 2
+      const h = H / 2
+      // return [
+      //   { x: 0, y: 0, w: W, h },
+      //   { x: 0, y: h, w: W, h },
+      // ]
+    }
   } else if (n === 3) {
-    cols = 3
-    rows = 1
+    // cols = 3
+    // rows = 1
+    if (layout === 'side-by-side') {
+      cols = 3
+      rows = 1
+      // const w = W / 3
+      // return [
+      //   { x: 0, y: 0, w, h: H },
+      //   { x: w, y: 0, w, h: H },
+      //   { x: w * 2, y: 0, w, h: H },
+      // ]
+    } else {
+      cols = 1
+      rows = 3
+      // 上中下三等分，取整分配余数 (Q7)
+      // const h1 = Math.round(H / 3)
+      // const h2 = Math.round(H / 3)
+      // const h3 = H - h1 - h2
+      // return [
+      //   { x: 0, y: 0, w: W, h: h1 },
+      //   { x: 0, y: h1, w: W, h: h2 },
+      //   { x: 0, y: h1 + h2, w: W, h: h3 },
+      // ]
+    }
   } else if (n === 4) {
     cols = 2
     rows = 2

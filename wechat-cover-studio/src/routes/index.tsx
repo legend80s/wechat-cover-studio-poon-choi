@@ -15,6 +15,7 @@ import { drawImageToCell, type FitMode, getCells } from '#/lib/draw'
 import { type ImageItem, isImageFile, loadImageFromFile } from '#/lib/file'
 
 import './index.css'
+import { LayoutPicker, type Layout } from '#/components/LayoutPicker'
 import { VerticalSeparator } from '#/components/VerticalSeparator'
 import { config } from '#/lib/config'
 import { clampNumber } from '#/lib/lodash'
@@ -39,6 +40,7 @@ export function App() {
   const [gapColor, setGapColor] = useState<string>(BG_COLOR)
   const [fitMode, setFitMode] = useState<FitMode>('cover')
   const [gapWidth, setGapWidth] = useState(GAP)
+  const [layout, setLayout] = useState<Layout>('side-by-side')
 
   // let dragSrcIndex = -1
 
@@ -85,12 +87,12 @@ export function App() {
 
       if (items.length === 0) return
 
-      const cells = getCells(items.length, gapWidth)
+      const cells = getCells(items.length, gapWidth, layout)
       for (let i = 0; i < items.length; i++) {
         drawImageToCell(targetCtx, items[i].img, cells[i], scale, fitMode)
       }
     },
-    [items, gapColor, fitMode, gapWidth],
+    [items, gapColor, fitMode, gapWidth, layout],
   )
 
   // ---------- Mutations ----------
@@ -457,23 +459,30 @@ export function App() {
           />
         </div>
 
-        <div className="mbs-5 gap-3 flex items-center justify-end">
-          <button
-            className="btn btn-primary"
-            id="dlCover"
-            disabled={items.length === 0}
-            onClick={handleDlCoverClick}
-          >
-            下载封面
-          </button>
-          <button
-            className="btn btn-secondary"
-            id="dlThumb"
-            disabled={items.length === 0}
-            onClick={handleDlThumbClick}
-          >
-            下载缩略图
-          </button>
+        <div className="mbs-5 gap-3 flex items-center justify-between">
+          <div>
+            {(items.length === 2 || items.length === 3) && (
+              <LayoutPicker value={layout} onChange={setLayout} />
+            )}
+          </div>
+          <div className="mbs-5 gap-3 flex items-center justify-end">
+            <button
+              className="btn btn-primary"
+              id="dlCover"
+              disabled={items.length === 0}
+              onClick={handleDlCoverClick}
+            >
+              下载封面
+            </button>
+            <button
+              className="btn btn-secondary"
+              id="dlThumb"
+              disabled={items.length === 0}
+              onClick={handleDlThumbClick}
+            >
+              下载缩略图
+            </button>
+          </div>
         </div>
       </div>
 
