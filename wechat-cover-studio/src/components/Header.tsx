@@ -31,7 +31,7 @@ export default function Header() {
             WeChat Cover Studio
           </Link>
           <a
-            href="https://github.com/legend80s/wechat-cover-studio-poon-choi"
+            href="https://github.com/legend80s/wechat-cover-studio-poon-choi/blob/main/README.zh.md"
             className="nav-link"
             target="_blank"
             rel="noreferrer"
