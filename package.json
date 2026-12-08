@@ -22,11 +22,12 @@
     "pub:patch": "npm version patch",
     "pub:minor": "npm version minor",
     "pub:major": "npm version major",
-    "preversion": "cd wechat-cover-studio && npm test && npm run build",
+    "preversion": "cd wechat-cover-studio && npm test && npm run build && cd .. && shipwright",
     "postversion": "npm publish && git push && git push --tags"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.6",
+    "npm-shipwright": "^1.0.0"
   },
   "pnpm": {},
   "repository": {
