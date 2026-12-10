@@ -7,8 +7,8 @@
   min-height: 100vh;
   background-color: #f0f0f0;
   font-family:
-    -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", STHeiti,
-    "Microsoft Yahei", Tahoma, Simsun, sans-serif;
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", STHeiti, "Microsoft Yahei",
+    Tahoma, Simsun, sans-serif;
 
   /* ================= 左侧控制面板 ================= */
   .control-panel {
@@ -169,7 +169,8 @@
   bottom: 60px;
   left: 50px;
   right: 50px; */
-    display: flex;
+
+    /* display: flex; */
     justify-content: space-between;
     align-items: center;
     margin-top: auto;
