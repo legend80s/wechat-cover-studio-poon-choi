@@ -15,7 +15,7 @@ import { drawImageToCell, type FitMode, getCells } from '#/lib/draw'
 import { type ImageItem, isImageFile, loadImageFromFile } from '#/lib/file'
 
 import './index.css'
-import { LayoutPicker, type Layout } from '#/components/LayoutPicker'
+import { type Layout, LayoutPicker } from '#/components/LayoutPicker'
 import { VerticalSeparator } from '#/components/VerticalSeparator'
 import { config } from '#/lib/config'
 import { clampNumber } from '#/lib/lodash'

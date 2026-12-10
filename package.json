@@ -16,8 +16,8 @@
     ".output/"
   ],
   "scripts": {
-    "dev": "cd wechat-cover-studio && npm run dev",
-    "build": "cd wechat-cover-studio && vite build",
+    "dev": "pnpm --filter poon-choi dev",
+    "build": "pnpm --filter poon-choi build",
     "test": "node --test",
     "pub:patch": "npm version patch",
     "pub:minor": "npm version minor",
@@ -29,7 +29,12 @@
     "@types/node": "^26.6.6",
     "npm-shipwright": "^1.0.0"
   },
-  "pnpm": {},
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss"
+    ]
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/legend80s/wechat-cover-studio-poon-choi.git"

@@ -1,0 +1,219 @@
+.tietu-poster {
+  /* 基础重置 */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f0f0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", STHeiti,
+    "Microsoft Yahei", Tahoma, Simsun, sans-serif;
+
+  /* ================= 左侧控制面板 ================= */
+  .control-panel {
+    width: 380px;
+    background-color: #fff;
+    padding: 30px;
+    height: stretch;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .control-panel h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #e3001b;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #555;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #e3001b;
+  }
+
+  .download-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #e3001b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+  }
+
+  .download-btn:hover {
+    background-color: #c40017;
+  }
+
+  /* ================= 右侧预览区 ================= */
+  .preview-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* padding: 40px; */
+    overflow: auto;
+  }
+
+  /* ================= 海报本体 ================= */
+
+  /* 海报主容器 */
+  .poster {
+    width: 750px;
+    height: 1000px;
+    background-color: #e3001b; /* 经典正红色 */
+    position: relative;
+    padding: 60px 50px;
+    color: #ffffff;
+    overflow: hidden;
+    /* 等比缩放适应屏幕 */
+    transform: scale(0.8);
+    transform-origin: center center;
+  }
+
+  /* 顶部小字标签 */
+  .top-label {
+    font-size: 14px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    font-family: Arial, sans-serif;
+    margin-bottom: 100px;
+  }
+
+  /* 主标题区域 */
+  .main-title {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .title-line-1 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+    white-space: nowrap;
+  }
+
+  .title-line-2 {
+    font-size: 115px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    line-height: 1.1;
+    margin-bottom: 40px;
+  }
+
+  .title-line-3 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+    white-space: nowrap;
+  }
+
+  /* 分割线 */
+  .divider {
+    width: 110px;
+    height: 5px;
+    background-color: #ffffff;
+    margin-bottom: 30px;
+  }
+
+  /* 副标题区域 */
+  .subtitle {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 1px;
+  }
+
+  /* 底部元素容器 */
+  .bottom-area {
+    /* position: absolute;
+  bottom: 60px;
+  left: 50px;
+  right: 50px; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  /* 建议收藏按钮 */
+  .btn-collect {
+    border: 1.5px solid #ffffff;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* 右下角免责声明与公众号 */
+  .watermark {
+    text-align: right;
+    font-size: 14px;
+    opacity: 0.9;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .watermark-top {
+    letter-spacing: 0.5px;
+  }
+
+  .watermark-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  /* 简易绘制一个类似于微信图标的SVG图形 */
+  .wechat-icon {
+    width: 18px;
+    height: 18px;
+    fill: #ffffff;
+  }
+}
