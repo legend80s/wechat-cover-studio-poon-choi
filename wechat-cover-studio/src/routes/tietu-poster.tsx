@@ -21,7 +21,7 @@ function RouteComponent() {
   const [subtitle, setSubtitle] = useState<string>(
     [
       '前有 OpenClaw 后有 Claude Code 和 DeepSeek Harness。',
-      'OpenClaw 要求 Node 24+，DSH 底层跑在 Node 工具链上，CC 的 Agent 调度也绕不开 JS 生态。',
+      'OpenClaw：Node 24+，DSH 跑在 Node 工具链上，CC 的 Agent 调度也绕不开 JS',
       '当年你笑前端切图仔，现在「不装」就被抛！',
     ].join('\n'),
   )
