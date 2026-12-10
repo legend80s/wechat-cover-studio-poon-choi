@@ -201,17 +201,7 @@ export function App() {
     // Center-crop the cover: take THUMB_SIZE x THUMB_SIZE window centered.
     const sx = (COVER_W - THUMB_SIZE) / 2
     const sy = (COVER_H - THUMB_SIZE) / 2
-    cx.drawImage(
-      cover,
-      sx,
-      sy,
-      THUMB_SIZE,
-      THUMB_SIZE,
-      0,
-      0,
-      THUMB_SIZE,
-      THUMB_SIZE,
-    )
+    cx.drawImage(cover, sx, sy, THUMB_SIZE, THUMB_SIZE, 0, 0, THUMB_SIZE, THUMB_SIZE)
     return c
   }
 
@@ -240,9 +230,7 @@ export function App() {
   const [fileInputValue, setFileInputValue] = useState('')
   // @ts-expect-error
   const handleDropzoneClick = () => fileInputRef.current.click()
-  const onFileInputChange = (
-    e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>,
-  ) => {
+  const onFileInputChange = (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
     addFiles(Array.from(e.target.files || []))
     // fileInput.value = '' // allow re-selecting same file
     setFileInputValue('')
@@ -253,10 +241,7 @@ export function App() {
 
   useEffect(() => {
     const handler = (e: DragEvent) => {
-      if (
-        e.dataTransfer &&
-        Array.from(e.dataTransfer.types).includes('Files')
-      ) {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
         e.preventDefault()
       }
     }
@@ -352,7 +337,7 @@ export function App() {
   }, [composeOnto]) // composeOnto 为何加入依赖数组，这其实是想要的行为：items 变了就该重绘
 
   return (
-    <main className="page-wrap px-4 pt-14 1">
+    <main className="page-wrap px-4 pt-14 pb-8 1">
       <div className="wrap">
         <h1>封面拼接工具</h1>
         <div className="flex justify-between items-center mbe-2">
@@ -375,32 +360,12 @@ export function App() {
           </button>
         </div>
 
-        <DropStage
-          items={items}
-          id="stage"
-          onFiles={(xs) => addFiles(Array.from(xs))}
-        >
+        <DropStage items={items} id="stage" onFiles={(xs) => addFiles(Array.from(xs))}>
           <canvas ref={previewRef} id="preview"></canvas>
-          <div
-            className="dropzone"
-            id="dropzone"
-            onClick={() => handleDropzoneClick()}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            >
-              <path
-                d="M12 16V4m0 0L8 8m4-4l4 4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"
-                strokeLinecap="round"
-              />
+          <div className="dropzone" id="dropzone" onClick={() => handleDropzoneClick()}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M12 16V4m0 0L8 8m4-4l4 4" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" strokeLinecap="round" />
             </svg>
             <span className="hint">拖入图片</span>
             <span className="subhint">或点击选择 · 支持粘贴 · 最多 6 张</span>
@@ -462,11 +427,7 @@ export function App() {
         <div className="mbs-5 gap-3 flex items-center justify-between">
           <div>
             {(items.length === 2 || items.length === 3) && (
-              <LayoutPicker
-                nCells={items.length}
-                value={layout}
-                onChange={setLayout}
-              />
+              <LayoutPicker nCells={items.length} value={layout} onChange={setLayout} />
             )}
           </div>
           <div className="mbs-5 gap-3 flex items-center justify-end">

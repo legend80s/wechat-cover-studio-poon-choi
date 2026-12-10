@@ -4,6 +4,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import html2canvas from 'html2canvas-pro'
 
 import './tietu-poster.css'
+import { Eye, EyeOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '#/lib/utils'
 
@@ -25,7 +26,9 @@ function RouteComponent() {
     ].join('\n'),
   )
   const [btnText, setBtnText] = useState('建议收藏')
+  const [showBtn, setShowBtn] = useState(true)
   const [disclaimer, setDisclaimer] = useState('仅科普 无不良引导')
+  const [showDisclaimer, setShowDisclaimer] = useState(true)
 
   const handleSubtitleChange = (value: string) => {
     value = value.trim()
@@ -107,6 +110,9 @@ function RouteComponent() {
       })
   }
 
+  const hideBtnText = !btnText || !showBtn
+  const hideDisclaimer = !disclaimer || !showDisclaimer
+
   return (
     <main className="tietu-poster">
       <form
@@ -122,15 +128,21 @@ function RouteComponent() {
         </p>
 
         <div className="form-group">
-          <label htmlFor="input-top-en">顶部标签 (英文)</label>
+          <label htmlFor="input-top-en" className="mb-1">
+            顶部标签 (英文)
+          </label>
           <input type="text" value={topLabelEn} onChange={(e) => setTopLabelEn(e.target.value)} />
         </div>
         <div className="form-group">
-          <label htmlFor="input-top-zh">顶部标签 (中文)</label>
+          <label htmlFor="input-top-zh" className="mb-1">
+            顶部标签 (中文)
+          </label>
           <input type="text" value={topLabelZh} onChange={(e) => setTopLabelZh(e.target.value)} />
         </div>
         <div className="form-group">
-          <label htmlFor="input-title-1">主标题 第一行</label>
+          <label htmlFor="input-title-1" className="mb-1">
+            主标题 第一行
+          </label>
           <input
             type="text"
             id="input-title-1"
@@ -139,7 +151,9 @@ function RouteComponent() {
           />
         </div>
         <div className="form-group">
-          <label htmlFor="input-title-2">主标题 第二行 (超大字号)</label>
+          <label htmlFor="input-title-2" className="mb-1">
+            主标题 第二行 (超大字号)
+          </label>
           <input
             type="text"
             id="input-title-2"
@@ -148,7 +162,9 @@ function RouteComponent() {
           />
         </div>
         <div className="form-group">
-          <label htmlFor="input-title-3">主标题 第三行</label>
+          <label htmlFor="input-title-3" className="mb-1">
+            主标题 第三行
+          </label>
           <input
             type="text"
             id="input-title-3"
@@ -157,7 +173,9 @@ function RouteComponent() {
           />
         </div>
         <div className="form-group">
-          <label htmlFor="input-subtitle">副标题 (可多行)</label>
+          <label htmlFor="input-subtitle" className="mb-1">
+            副标题 (可多行)
+          </label>
           <textarea
             id="input-subtitle"
             value={subtitle}
@@ -165,7 +183,22 @@ function RouteComponent() {
           ></textarea>
         </div>
         <div className="form-group">
-          <label htmlFor="input-btn">左下角按钮</label>
+          <div className="flex gap-2 mb-1">
+            <label htmlFor="input-btn">左下角按钮</label>{' '}
+            <button
+              type="button"
+              onClick={() => {
+                setShowBtn(!showBtn)
+              }}
+              title="切换显示/隐藏"
+            >
+              {showBtn ? (
+                <Eye className="text-gray-500 hover:text-inherit align-middle" size={18} />
+              ) : (
+                <EyeOff className="text-gray-500 hover:text-inherit" size={18} />
+              )}
+            </button>
+          </div>
           <input
             type="text"
             id="input-btn"
@@ -174,7 +207,25 @@ function RouteComponent() {
           />
         </div>
         <div className="form-group">
-          <label htmlFor="input-disc">右下角免责声明</label>
+          <div className="flex gap-2 mb-1">
+            <label htmlFor="input-disc" className="">
+              右下角免责声明
+            </label>
+
+            <button
+              type="button"
+              onClick={() => {
+                setShowDisclaimer(!showDisclaimer)
+              }}
+              title="切换显示/隐藏"
+            >
+              {showDisclaimer ? (
+                <Eye className="text-gray-500 hover:text-inherit align-middle" size={18} />
+              ) : (
+                <EyeOff className="text-gray-500 hover:text-inherit" size={18} />
+              )}
+            </button>
+          </div>
           <input
             type="text"
             id="input-disc"
@@ -194,7 +245,7 @@ function RouteComponent() {
           className="poster"
           id="poster"
           style={{
-            backgroundColor: '#e5dede',
+            // backgroundColor: '#e5dede',
             display: 'flex',
             flexDirection: 'column',
           }}
@@ -231,7 +282,7 @@ function RouteComponent() {
             style={{
               display: subtitle ? 'flex' : 'none',
               flexDirection: 'column',
-              justifyContent: 'space-between',
+              justifyContent: 'space-around',
               flex: 1,
             }}
           >
@@ -245,17 +296,17 @@ function RouteComponent() {
 
           {/* <!-- 底部区域 --> */}
           <div
-            className="bottom-area"
+            className={cn('bottom-area mt-3', hideBtnText ? 'justify-end' : 'justify-between')}
             id="bottom-area"
-            style={{ display: !btnText && !disclaimer ? 'none' : 'flex' }}
+            style={{ display: hideBtnText && hideDisclaimer ? 'none' : 'flex' }}
           >
             {/* <!-- 左侧按钮 --> */}
-            <div className="btn-collect" id="text-btn">
+            <div className={`btn-collect ${hideBtnText ? 'hidden' : ''}`} id="text-btn">
               {btnText}
             </div>
 
             {/* <!-- 右侧水印 --> */}
-            <div className="watermark">
+            <div className={`watermark ${hideDisclaimer ? 'hidden' : 'flex'}`} id="watermark">
               <div className="watermark-top" id="text-disc">
                 {disclaimer}
               </div>
