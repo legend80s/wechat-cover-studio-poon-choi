@@ -352,7 +352,7 @@ export function App() {
   }, [composeOnto]) // composeOnto 为何加入依赖数组，这其实是想要的行为：items 变了就该重绘
 
   return (
-    <main className="page-wrap px-4 pb-8 pt-14 1">
+    <main className="page-wrap px-4 pt-14 1">
       <div className="wrap">
         <h1>封面拼接工具</h1>
         <div className="flex justify-between items-center mbe-2">

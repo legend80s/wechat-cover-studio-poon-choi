@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TietuPosterRouteImport } from './routes/tietu-poster'
 import { Route as WechatCoverStudioRouteImport } from './routes/wechat-cover-studio'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TietuPosterRoute = TietuPosterRouteImport.update({
+  id: '/tietu-poster',
+  path: '/tietu-poster',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WechatCoverStudioRoute = WechatCoverStudioRouteImport.update({
@@ -25,27 +31,31 @@ const WechatCoverStudioRoute = WechatCoverStudioRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/tietu-poster': typeof TietuPosterRoute
   '/wechat-cover-studio': typeof WechatCoverStudioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/tietu-poster': typeof TietuPosterRoute
   '/wechat-cover-studio': typeof WechatCoverStudioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/tietu-poster': typeof TietuPosterRoute
   '/wechat-cover-studio': typeof WechatCoverStudioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/wechat-cover-studio'
+  fullPaths: '/' | '/tietu-poster' | '/wechat-cover-studio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/wechat-cover-studio'
-  id: '__root__' | '/' | '/wechat-cover-studio'
+  to: '/' | '/tietu-poster' | '/wechat-cover-studio'
+  id: '__root__' | '/' | '/tietu-poster' | '/wechat-cover-studio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TietuPosterRoute: typeof TietuPosterRoute
   WechatCoverStudioRoute: typeof WechatCoverStudioRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tietu-poster': {
+      id: '/tietu-poster'
+      path: '/tietu-poster'
+      fullPath: '/tietu-poster'
+      preLoaderRoute: typeof TietuPosterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wechat-cover-studio': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TietuPosterRoute: TietuPosterRoute,
   WechatCoverStudioRoute: WechatCoverStudioRoute,
 }
 export const routeTree = rootRouteImport

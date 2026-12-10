@@ -30,6 +30,13 @@ export default function Header() {
           >
             WeChat Cover Studio
           </Link>
+          <Link
+            to="/tietu-poster"
+            className="nav-link"
+            activeProps={{ className: 'nav-link is-active' }}
+          >
+            贴图 Poster
+          </Link>
           <a
             href="https://github.com/legend80s/wechat-cover-studio-poon-choi/blob/main/README.zh.md"
             className="nav-link"
