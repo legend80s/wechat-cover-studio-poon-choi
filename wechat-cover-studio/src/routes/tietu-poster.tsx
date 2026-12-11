@@ -266,7 +266,7 @@ function RouteComponent() {
             className="poster"
             id="poster"
             style={{
-              backgroundColor: '#e5dede',
+              xbackgroundColor: '#e5dede',
               flexDirection: 'column',
               transform: `scale(${0.84 / devicePixelRatio})`,
             }}
@@ -333,5 +333,5 @@ function RouteComponent() {
 }
 
 function PosterSkeleton() {
-  return <p className="text-gray-500 absolute top-1/2">Loading poster preview...</p>
+  return <p className="text-gray-500 absolute top-[40vh]">Loading poster preview...</p>
 }

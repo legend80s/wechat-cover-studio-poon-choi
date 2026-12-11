@@ -3,8 +3,9 @@
 
   display: flex;
   justify-content: center;
-  align-items: center;
-  min-height: 100vh;
+  /* align-items: center; */
+  /* min-height: 80vh; */
+  height: 94vh;
   background-color: #f0f0f0;
   font-family:
     -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", STHeiti, "Microsoft Yahei",
@@ -87,7 +88,7 @@
     justify-content: center;
     align-items: center;
     /* padding: 40px; */
-    overflow: auto;
+    overflow: hidden;
   }
 
   /* ================= 海报本体 ================= */
@@ -104,7 +105,7 @@
     /* 等比缩放适应屏幕 */
     /* 0.56 * 1905 / 1270 */
     /* transform: scale(0.84); */
-    transform-origin: center 10vw;
+    transform-origin: center;
   }
 
   /* 顶部小字标签 */
