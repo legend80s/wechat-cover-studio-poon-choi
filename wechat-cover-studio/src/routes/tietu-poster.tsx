@@ -5,11 +5,15 @@ import html2canvas from 'html2canvas-pro'
 
 import './tietu-poster.css'
 import { Eye, EyeOff } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useVisualViewportScale } from '#/hooks/useVisualViewportScale.tsx'
 import { cn } from '#/lib/utils'
 
 export const Route = createFileRoute('/tietu-poster')({
   component: RouteComponent,
+  // because this route uses window.visualViewport, which is not available during SSR, we need to disable SSR for this route
+  // 否则会导致 transform scale 跳动，比如缩放到 1.5 刷新页面。scale 会从 1 突变到 window.devicePixelRatio
+  // ssr: false,
 })
 
 function RouteComponent() {
@@ -29,6 +33,10 @@ function RouteComponent() {
   const [showBtn, setShowBtn] = useState(true)
   const [disclaimer, setDisclaimer] = useState('仅科普 无不良引导')
   const [showDisclaimer, setShowDisclaimer] = useState(true)
+
+  const { csrReady, scale: devicePixelRatio } = useVisualViewportScale()
+
+  // console.log('scale:', csrReady, devicePixelRatio)
 
   const handleSubtitleChange = (value: string) => {
     value = value.trim()
@@ -116,7 +124,7 @@ function RouteComponent() {
   return (
     <main className="tietu-poster">
       <form
-        className="control-panel"
+        className="control-panel px-7 py-4"
         onSubmit={(e) => {
           e.preventDefault()
           handleDownloadBtnClick()
@@ -131,13 +139,23 @@ function RouteComponent() {
           <label htmlFor="input-top-en" className="mb-1">
             顶部标签 (英文)
           </label>
-          <input type="text" id="input-top-en" value={topLabelEn} onChange={(e) => setTopLabelEn(e.target.value)} />
+          <input
+            type="text"
+            id="input-top-en"
+            value={topLabelEn}
+            onChange={(e) => setTopLabelEn(e.target.value)}
+          />
         </div>
         <div className="form-group">
           <label htmlFor="input-top-zh" className="mb-1">
             顶部标签 (中文)
           </label>
-          <input type="text" id="input-top-zh" value={topLabelZh} onChange={(e) => setTopLabelZh(e.target.value)} />
+          <input
+            type="text"
+            id="input-top-zh"
+            value={topLabelZh}
+            onChange={(e) => setTopLabelZh(e.target.value)}
+          />
         </div>
         <div className="form-group">
           <label htmlFor="input-title-1" className="mb-1">
@@ -240,80 +258,80 @@ function RouteComponent() {
       </form>
 
       <div className="preview-area">
-        {/* <!-- 海报容器 (下载时截取此区域) --> */}
-        <div
-          className="poster"
-          id="poster"
-          style={{
-            // backgroundColor: '#e5dede',
-            display: 'flex',
-            flexDirection: 'column',
-          }}
-        >
-          {/* <!-- 顶部标签 --> */}
-          <div className={cn('top-label', { hidden: !topCombined })} id="text-top">
-            {topCombined}
-          </div>
-
-          {/* <!-- 主标题 --> */}
-          <div className="main-title">
-            <div className={cn('title-line-1', { hidden: !titleLine1 })} id="text-title-1">
-              {titleLine1}
-            </div>
-            <div className={cn('title-line-2', { hidden: !titleLine2 })} id="text-title-2">
-              {titleLine2}
-            </div>
-            <div className={cn('title-line-3', { hidden: !titleLine3 })} id="text-title-3">
-              {titleLine3}
-            </div>
-          </div>
-
-          {/* <!-- 分割线 --> */}
-          {/* !subtitleValue && !line3Value */}
+        {!csrReady ? (
+          <PosterSkeleton />
+        ) : (
+          // 海报容器 (下载时截取此区域)
           <div
-            className={cn('divider', { hidden: !subtitle && !titleLine3 })}
-            id="divider-line"
-          ></div>
-
-          {/* <!-- 副标题 --> */}
-          <div
-            className="subtitle"
-            id="text-subtitle"
+            className="poster"
+            id="poster"
             style={{
-              display: subtitle ? 'flex' : 'none',
+              backgroundColor: '#e5dede',
               flexDirection: 'column',
-              justifyContent: 'space-around',
-              flex: 1,
+              transform: `scale(${0.84 / devicePixelRatio})`,
             }}
           >
-            {subtitle
-              .split('\n')
-              .filter((line) => line.trim() !== '')
-              .map((text) => {
-                return <p key={text}>{text}</p>
-              })}
-          </div>
-
-          {/* <!-- 底部区域 --> */}
-          <div
-            className={cn('bottom-area mt-3', hideBtnText ? 'justify-end' : 'justify-between')}
-            id="bottom-area"
-            style={{ display: hideBtnText && hideDisclaimer ? 'none' : 'flex' }}
-          >
-            {/* <!-- 左侧按钮 --> */}
-            <div className={`btn-collect ${hideBtnText ? 'hidden' : ''}`} id="text-btn">
-              {btnText}
+            <div className={cn('top-label', { hidden: !topCombined })} id="text-top">
+              {topCombined}
             </div>
 
-            {/* <!-- 右侧水印 --> */}
-            <div className={`watermark ${hideDisclaimer ? 'hidden' : 'flex'}`} id="watermark">
-              <div className="watermark-top" id="text-disc">
-                {disclaimer}
+            <div className="main-title">
+              <div className={cn('title-line-1', { hidden: !titleLine1 })} id="text-title-1">
+                {titleLine1}
+              </div>
+              <div className={cn('title-line-2', { hidden: !titleLine2 })} id="text-title-2">
+                {titleLine2}
+              </div>
+              <div className={cn('title-line-3', { hidden: !titleLine3 })} id="text-title-3">
+                {titleLine3}
+              </div>
+            </div>
+
+            <div
+              className={cn('divider', { hidden: !subtitle && !titleLine3 })}
+              id="divider-line"
+            ></div>
+
+            <div
+              className="subtitle"
+              id="text-subtitle"
+              style={{
+                display: subtitle ? 'flex' : 'none',
+                flexDirection: 'column',
+                justifyContent: 'space-around',
+                flex: 1,
+              }}
+            >
+              {subtitle
+                .split('\n')
+                .filter((line) => line.trim() !== '')
+                .map((text) => {
+                  return <p key={text}>{text}</p>
+                })}
+            </div>
+
+            <div
+              className={cn('bottom-area mt-3', hideBtnText ? 'justify-end' : 'justify-between')}
+              id="bottom-area"
+              style={{ display: hideBtnText && hideDisclaimer ? 'none' : 'flex' }}
+            >
+              <div className={`btn-collect ${hideBtnText ? 'hidden' : ''}`} id="text-btn">
+                {btnText}
+              </div>
+
+              <div className={`watermark ${hideDisclaimer ? 'hidden' : 'flex'}`} id="watermark">
+                <div className="watermark-top" id="text-disc">
+                  {disclaimer}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </main>
   )
+}
+
+function PosterSkeleton() {
+  return <p className="text-gray-500 absolute top-1/2">Loading poster preview...</p>
 }

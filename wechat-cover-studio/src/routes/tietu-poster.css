@@ -14,7 +14,6 @@
   .control-panel {
     width: 380px;
     background-color: #fff;
-    padding: 30px;
     height: stretch;
     overflow-y: auto;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
@@ -103,8 +102,9 @@
     color: #ffffff;
     overflow: hidden;
     /* 等比缩放适应屏幕 */
-    transform: scale(0.8);
-    transform-origin: center center;
+    /* 0.56 * 1905 / 1270 */
+    /* transform: scale(0.84); */
+    transform-origin: center 10vw;
   }
 
   /* 顶部小字标签 */
