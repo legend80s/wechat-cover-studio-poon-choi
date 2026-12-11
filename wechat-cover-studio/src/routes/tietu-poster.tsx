@@ -25,7 +25,7 @@ function RouteComponent() {
       '当年你笑前端切图仔，现在「不装」就被抛！',
     ].join('\n'),
   )
-  const [btnText, setBtnText] = useState('建议收藏')
+  const [btnText, setBtnText] = useState('值得珍藏')
   const [showBtn, setShowBtn] = useState(true)
   const [disclaimer, setDisclaimer] = useState('仅科普 无不良引导')
   const [showDisclaimer, setShowDisclaimer] = useState(true)
