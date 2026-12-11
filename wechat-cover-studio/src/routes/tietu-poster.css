@@ -37,7 +37,8 @@
     margin-bottom: 15px;
   }
 
-  .form-group label {
+  .form-group label,
+  .label {
     display: block;
     font-size: 0.875rem;
     font-weight: 600;
@@ -109,6 +110,11 @@
     /* 0.56 * 1905 / 1270 */
     /* transform: scale(0.84); */
     transform-origin: center;
+  }
+
+  /* scrollbar thinner */
+  *::-webkit-scrollbar {
+    width: 4px;
   }
 
   /* 顶部小字标签 */

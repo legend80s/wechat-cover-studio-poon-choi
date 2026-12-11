@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { isSameColor } from '#/lib/color.ts'
+import { ClientOnly } from '@tanstack/react-router'
+import { LoadingText } from './LoadingText'
 
 export function PaletteTheme({
   currentColor,
@@ -26,7 +29,7 @@ export function PaletteTheme({
         // https://zhuanlan.zhihu.com/p/111498764
 
         style: {
-          backgroundImage: `url(https://picx.zhimg.com/v2-810c879a661c31f2cdbce8eefc8f26b1_1440w.jpg)`,
+          backgroundImage: `url(https://pic1.zhimg.com/v2-0f86a4704003167642f64e3b97c4f332_1440w.jpg)`,
           backgroundSize: '100%',
           backgroundPosition: 'center top',
           backgroundRepeat: 'no-repeat',
@@ -67,44 +70,48 @@ export function PaletteTheme({
 
   return (
     <section className="form-group flex gap-2 flex-col  overflow-scroll border border-gray-300 rounded-md p-2">
-      <label htmlFor="input-bg-color" className="">
-        主题（{palette.length} 套）
-      </label>
+      <span className="label">主题（{palette.length} 套）</span>
 
-      <div className="flex gap-3">
-        {palette.map(({ name, text, background, style }, index) => {
-          const activeStyle =
-            currentBgColor === background && currentColor === text
-              ? {
-                  outline: '2px solid var(--primary)',
-                  outlineOffset: '1px',
-                }
-              : {}
+      <ClientOnly
+        fallback={
+          <LoadingText className="flex items-center h-28 text-sm">主题加载中……</LoadingText>
+        }
+      >
+        <div className="flex gap-3">
+          {palette.map(({ name, text, background, style }, index) => {
+            const activeStyle =
+              isSameColor(currentBgColor, background) && isSameColor(currentColor, text)
+                ? {
+                    outline: '2px solid var(--primary)',
+                    outlineOffset: '1px',
+                  }
+                : {}
 
-          return (
-            <button
-              key={name}
-              type="button"
-              onClick={() => {
-                onBgColorChange(background)
-                onTextColorChange(text)
-                setSelected({ color: text, bgColor: background })
-              }}
-              style={{
-                backgroundColor: background,
-                color: text,
-                ...activeStyle,
-                ...style,
-              }}
-              className="w-28 h-28 font-bold text-white rounded-2xl px-4 py-2 aspect-square"
-            >
-              #{index + 1}
-              <br />
-              {name}
-            </button>
-          )
-        })}
-      </div>
+            return (
+              <button
+                key={name}
+                type="button"
+                onClick={() => {
+                  onBgColorChange(background)
+                  onTextColorChange(text)
+                  setSelected({ color: text, bgColor: background })
+                }}
+                style={{
+                  backgroundColor: background,
+                  color: text,
+                  ...activeStyle,
+                  ...style,
+                }}
+                className="w-28 h-28 font-bold text-white rounded-2xl px-4 py-2 aspect-square"
+              >
+                #{index + 1}
+                <br />
+                {name}
+              </button>
+            )
+          })}
+        </div>
+      </ClientOnly>
     </section>
   )
 }

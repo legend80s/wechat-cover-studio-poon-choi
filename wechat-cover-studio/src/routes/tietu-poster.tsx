@@ -5,10 +5,13 @@ import html2canvas from 'html2canvas-pro'
 
 import './tietu-poster.css'
 import { Eye, EyeOff, Info } from 'lucide-react'
-import React, { useState } from 'react'
-import { useVisualViewportScale } from '#/hooks/useVisualViewportScale.tsx'
-import { cn } from '#/lib/utils'
+import { useState } from 'react'
+import { LoadingText } from '#/components/LoadingText.tsx'
 import { PaletteTheme } from '#/components/PaletteTheme.tsx'
+import { useLocalStorage } from '#/hooks/useLocalStorage.ts'
+import { useVisualViewportScale } from '#/hooks/useVisualViewportScale.ts'
+import { cn } from '#/lib/utils'
+import { json } from '@tanstack/react-start'
 
 export const Route = createFileRoute('/tietu-poster')({
   component: RouteComponent,
@@ -17,29 +20,94 @@ export const Route = createFileRoute('/tietu-poster')({
   // ssr: false,
 })
 
+type Config = {
+  textColor: string
+  bgColor: string
+  topLabelEn: string
+  topLabelZh: string
+  titleLine1: string
+  titleLine2: string
+  titleLine3: string
+  subtitle: string
+  btnText: string
+  disclaimer: string
+}
+
 function RouteComponent() {
-  const [topLabelEn, setTopLabelEn] = useState('TECH BRIEF')
-  const [topLabelZh, setTopLabelZh] = useState('技术科普')
-  const [titleLine1, setTitleLine1] = useState('AI时代非前端也人手安装一个')
-  const [titleLine2, setTitleLine2] = useState('Node.js')
-  const [titleLine3, setTitleLine3] = useState('可以拒绝吗？')
-  const [subtitle, setSubtitle] = useState<string>(
-    [
+  const [config, setConfig] = useLocalStorage<Config>('poon_choi_tietu_poster_config', {
+    bgColor: '#E3001B',
+    textColor: '#ffffff',
+    topLabelEn: 'TECH BRIEF',
+    topLabelZh: '技术科普',
+    titleLine1: 'AI时代非前端也人手安装一个',
+    titleLine2: 'Node.js',
+    titleLine3: '可以拒绝吗？',
+    subtitle: [
       '前有 OpenClaw 后有 Claude Code 和 DeepSeek Harness。',
       'OpenClaw：Node 24+，DSH 跑在 Node 工具链上，CC 的 Agent 调度也绕不开 JS',
       '当年你笑前端切图仔，现在「不装」就被抛！',
     ].join('\n'),
-  )
-  const [btnText, setBtnText] = useState('值得珍藏')
+    btnText: '值得珍藏',
+    disclaimer: '仅科普 无不良引导',
+  })
+  const {
+    textColor,
+    bgColor,
+    topLabelEn,
+    topLabelZh,
+    titleLine1,
+    titleLine2,
+    titleLine3,
+    subtitle,
+    btnText,
+    disclaimer,
+  } = config
+  const setFactory = (key: keyof Config) => (value: string) =>
+    setConfig((config) => {
+      // console.trace('set' + key + value)
+      // console.log(key, '=>', value)
+      // console.log('config before', '=>', JSON.stringify(config))
+      return { ...config, [key]: value }
+    })
+
+  // console.log('bgColor, textColor:', bgColor, textColor)
+
+  const setTextColor = setFactory('textColor')
+  const setBgColor = (value: string) => {
+    // console.log('setBgColor inner', value)
+    setFactory('bgColor')(value)
+  }
+  // console.log('render')
+  const setTopLabelEn = setFactory('topLabelEn')
+  const setTopLabelZh = setFactory('topLabelZh')
+  const setTitleLine1 = setFactory('titleLine1')
+  const setTitleLine2 = setFactory('titleLine2')
+  const setTitleLine3 = setFactory('titleLine3')
+  const setSubtitle = setFactory('subtitle')
+  const setBtnText = setFactory('btnText')
+  const setDisclaimer = setFactory('disclaimer')
+
+  // const [topLabelEn, setTopLabelEn] = useState('TECH BRIEF')
+  // const [topLabelZh, setTopLabelZh] = useState('技术科普')
+  // const [titleLine1, setTitleLine1] = useState('AI时代非前端也人手安装一个')
+  // const [titleLine2, setTitleLine2] = useState('Node.js')
+  // const [titleLine3, setTitleLine3] = useState('可以拒绝吗？')
+  // const [subtitle, setSubtitle] = useState<string>(
+  //   [
+  //     '前有 OpenClaw 后有 Claude Code 和 DeepSeek Harness。',
+  //     'OpenClaw：Node 24+，DSH 跑在 Node 工具链上，CC 的 Agent 调度也绕不开 JS',
+  //     '当年你笑前端切图仔，现在「不装」就被抛！',
+  //   ].join('\n'),
+  // )
+  // const [btnText, setBtnText] = useState('值得珍藏')
   const [showBtn, setShowBtn] = useState(true)
-  const [disclaimer, setDisclaimer] = useState('仅科普 无不良引导')
+  // const [disclaimer, setDisclaimer] = useState('仅科普 无不良引导')
   const [showDisclaimer, setShowDisclaimer] = useState(true)
 
   const { csrReady, scale: devicePixelRatio } = useVisualViewportScale()
 
-  const [bgColor, setBgColor] = useState('whitesmoke')
-  const [textColor, setTextColor] = useState('white')
-  // const [bgColor, setBgColor] = useState('#E3001B')
+  // const [bgColor, setBgColor] = useState('whitesmoke')
+  // const [textColor, setTextColor] = useState('white')
 
   // console.log('scale:', csrReady, devicePixelRatio)
 
@@ -79,7 +147,7 @@ function RouteComponent() {
     // @ts-expect-error
     html2canvas(poster, {
       // scale: 2, // 2倍分辨率，生成 1500x2000 的高清图片
-      // backgroundColor: '#E3001B',
+      // backgroundColor: '#xE3001B',
       // useCORS: true,
       // logging: false,
     })
@@ -257,9 +325,11 @@ function RouteComponent() {
             <input
               type="color"
               id="input-bg-color"
-              // value="#E3001B"
               value={bgColor}
-              onChange={(e) => setBgColor(e.target.value)}
+              onChange={(e) => {
+                console.log('setBgColor 1')
+                setBgColor(e.target.value)
+              }}
               className="custom-color-picker inline-block rounded-full!"
               style={{
                 aspectRatio: '1',
@@ -274,7 +344,10 @@ function RouteComponent() {
               type="text"
               id="input-bg-color"
               value={bgColor}
-              onChange={(e) => setBgColor(e.target.value)}
+              onChange={(e) => {
+                console.log('setBgColor 2')
+                setBgColor(e.target.value)
+              }}
               className="rounded-full border border-gray-300 px-2 py-1"
             />
           </div>
@@ -287,7 +360,6 @@ function RouteComponent() {
             <input
               type="color"
               id="input-text-color"
-              // value="#E3001B"
               value={textColor}
               onChange={(e) => setTextColor(e.target.value)}
               className="custom-color-picker inline-block rounded-full!"
@@ -412,5 +484,5 @@ function RouteComponent() {
 }
 
 function PosterSkeleton() {
-  return <p className="text-gray-500 absolute top-[40vh]">Loading poster preview...</p>
+  return <LoadingText className="absolute top-[40vh]">Loading poster preview...</LoadingText>
 }

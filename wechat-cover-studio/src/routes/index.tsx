@@ -10,7 +10,7 @@ import { DropStage } from '#/components/DropStage'
 import { FitModeToggle } from '#/components/FitModeToggle'
 import { GapColorPicker } from '#/components/GapColorPicker'
 import { ThumbnailStrip } from '#/components/ThumbnailStrip'
-import { useToast } from '#/hooks/useToast'
+import { useToast } from '#/hooks/useToast.ts'
 import { drawImageToCell, type FitMode, getCells } from '#/lib/draw'
 import { type ImageItem, isImageFile, loadImageFromFile } from '#/lib/file'
 
