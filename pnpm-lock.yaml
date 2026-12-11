@@ -12,8 +12,8 @@ importers:
         specifier: ^26.6.6
         version: 26.6.6
       npm-shipwright:
-        specifier: ^1.0.0
-        version: 1.0.0
+        specifier: ^1.0.1
+        version: 1.0.1
 
   wechat-cover-studio:
     dependencies:
@@ -1234,8 +1234,8 @@ packages:
     resolution: {integrity: sha512-lZJDB8ekFEoJtlzAyNZnUXcMYT+bXeLvC4IwVJf4J1rCUfDlMPphEVPzj9b7ysEJqIglwP5qS92CXFqDCg5VxA==}
     engines: {node: '>=18'}
 
-  npm-shipwright@1.0.0:
-    resolution: {integrity: sha512-vSJIGK2gXdkj30Y9VQuHXkXtl0FcUZ5qisrdbQe9/arY/X7uglY+kAI7AsW26edf17WguZUnJqxVP9yttBxOBA==}
+  npm-shipwright@1.0.1:
+    resolution: {integrity: sha512-71V3qfa9Y3OfjRvLl4EBI+TMsNOxOHNA7jLQrNYif2mQYc0UXToPVCNCLO4dJwmdarnIPWZ9jNDiKKwZ1uijiw==}
     hasBin: true
 
   ocache@0.1.5:
@@ -2669,7 +2669,7 @@ snapshots:
 
   node-releases@2.0.68: {}
 
-  npm-shipwright@1.0.0:
+  npm-shipwright@1.0.1:
     dependencies:
       walking-log: 1.2.4
 
