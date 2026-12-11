@@ -11,6 +11,9 @@
     -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", STHeiti, "Microsoft Yahei",
     Tahoma, Simsun, sans-serif;
 
+  --primary: #07c160;
+  --primary-dark: #06ad56;
+
   /* ================= 左侧控制面板 ================= */
   .control-panel {
     width: 380px;
@@ -25,7 +28,7 @@
   .control-panel h2 {
     font-size: 20px;
     margin-bottom: 20px;
-    color: #e3001b;
+    color: var(--primary);
     border-bottom: 2px solid #eee;
     padding-bottom: 10px;
   }
@@ -60,13 +63,13 @@
   .form-group input:focus,
   .form-group textarea:focus {
     outline: none;
-    border-color: #e3001b;
+    border-color: var(--primary);
   }
 
   .download-btn {
     width: 100%;
     padding: 14px;
-    background-color: #e3001b;
+    background-color: var(--primary);
     color: white;
     border: none;
     border-radius: 6px;
@@ -78,7 +81,7 @@
   }
 
   .download-btn:hover {
-    background-color: #c40017;
+    background-color: var(--primary-dark);
   }
 
   /* ================= 右侧预览区 ================= */

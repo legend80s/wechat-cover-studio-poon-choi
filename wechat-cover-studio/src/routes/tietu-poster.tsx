@@ -4,7 +4,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import html2canvas from 'html2canvas-pro'
 
 import './tietu-poster.css'
-import { Eye, EyeOff } from 'lucide-react'
+import { Eye, EyeOff, Info } from 'lucide-react'
 import { useState } from 'react'
 import { useVisualViewportScale } from '#/hooks/useVisualViewportScale.tsx'
 import { cn } from '#/lib/utils'
@@ -122,8 +122,11 @@ function RouteComponent() {
         }}
       >
         <h2 className="font-bold">海报文字设置</h2>
-        <p style={{ fontSize: '12px', color: '#888', marginBottom: '20px' }}>
-          * 内容留空则不展示该行，支持回车换行。
+        <p
+          className="flex gap-1 items-center"
+          style={{ fontSize: '12px', color: '#888', marginBottom: '20px' }}
+        >
+          <Info size={'1.5em'}></Info> 内容留空则不展示该行，支持回车换行。
         </p>
 
         <div className="form-group">
