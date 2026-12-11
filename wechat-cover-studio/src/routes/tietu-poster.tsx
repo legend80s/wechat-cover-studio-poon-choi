@@ -36,6 +36,10 @@ function RouteComponent() {
 
   const { csrReady, scale: devicePixelRatio } = useVisualViewportScale()
 
+  const [bgColor, setBgColor] = useState('whitesmoke')
+  const [textColor, setTextColor] = useState('white')
+  // const [bgColor, setBgColor] = useState('#E3001B')
+
   // console.log('scale:', csrReady, devicePixelRatio)
 
   const handleSubtitleChange = (value: string) => {
@@ -52,19 +56,6 @@ function RouteComponent() {
 
   // 特殊处理顶部标签：英文 + 空格 + 中文
   const topCombined = `${topLabelEn} ${topLabelZh}`.trim()
-
-  // 渲染函数：将表单值写入海报，并处理隐藏逻辑
-  // 处理其他普通绑定项
-  function updatePoster() {
-    // 处理右下角公众号：如果没有文字，隐藏整个容器（包含图标）
-    // const wechatText = document.getElementById("input-wechat").value.trim()
-    // const wechatContainer = document.getElementById("text-wechat-container")
-    // if (wechatText === "") {
-    //   wechatContainer.style.display = "none"
-    // } else {
-    //   wechatContainer.style.display = "flex"
-    // }
-  }
 
   // ================= 下载图片逻辑 =================
   const handleDownloadBtnClick = () => {
@@ -87,9 +78,9 @@ function RouteComponent() {
     // @ts-expect-error
     html2canvas(poster, {
       // scale: 2, // 2倍分辨率，生成 1500x2000 的高清图片
-      backgroundColor: '#E3001B',
-      useCORS: true,
-      logging: false,
+      // backgroundColor: '#E3001B',
+      // useCORS: true,
+      // logging: false,
     })
       .then((canvas) => {
         // 恢复预览状态的样式
@@ -130,7 +121,7 @@ function RouteComponent() {
           handleDownloadBtnClick()
         }}
       >
-        <h2>海报文字设置</h2>
+        <h2 className="font-bold">海报文字设置</h2>
         <p style={{ fontSize: '12px', color: '#888', marginBottom: '20px' }}>
           * 内容留空则不展示该行，支持回车换行。
         </p>
@@ -252,7 +243,71 @@ function RouteComponent() {
           />
         </div>
 
-        <button type="submit" className="download-btn">
+        <div className="form-group flex gap-8">
+          <div>
+            <div className="flex gap-2 mb-1">
+              <label htmlFor="input-bg-color" className="">
+                海报背景色
+              </label>
+            </div>
+            <input
+              type="color"
+              id="input-bg-color"
+              // value="#E3001B"
+              value={bgColor}
+              onChange={(e) => setBgColor(e.target.value)}
+              className="custom-color-picker inline-block rounded-full!"
+              style={{
+                aspectRatio: '1',
+                width: '2rem',
+                height: '2rem',
+                padding: 2,
+                cursor: 'pointer',
+              }}
+            />
+            {/* 支持输入任意色值 */}
+            <input
+              type="text"
+              id="input-bg-color"
+              value={bgColor}
+              onChange={(e) => setBgColor(e.target.value)}
+              className="rounded-full border border-gray-300 px-2 py-1"
+            />
+          </div>
+          <div>
+            <div className="flex gap-2 mb-1">
+              <label htmlFor="input-text-color" className="">
+                海报文字颜色
+              </label>
+            </div>
+            <input
+              type="color"
+              id="input-text-color"
+              // value="#E3001B"
+              value={textColor}
+              onChange={(e) => setTextColor(e.target.value)}
+              className="custom-color-picker inline-block rounded-full!"
+              style={{
+                aspectRatio: '1',
+                width: '2rem',
+                height: '2rem',
+                padding: 2,
+                cursor: 'pointer',
+              }}
+            />
+
+            {/* 支持输入任意色值 */}
+            <input
+              type="text"
+              id="input-text-color"
+              value={textColor}
+              onChange={(e) => setTextColor(e.target.value)}
+              className="rounded-full border border-gray-300 px-2 py-1"
+            />
+          </div>
+        </div>
+
+        <button type="submit" className="download-btn" style={{}}>
           {generating ? '正在生成...' : '下载为高清图片'}
         </button>
       </form>
@@ -266,7 +321,8 @@ function RouteComponent() {
             className="poster"
             id="poster"
             style={{
-              xbackgroundColor: '#e5dede',
+              backgroundColor: bgColor,
+              color: textColor,
               flexDirection: 'column',
               transform: `scale(${0.84 / devicePixelRatio})`,
             }}
@@ -289,6 +345,9 @@ function RouteComponent() {
 
             <div
               className={cn('divider', { hidden: !subtitle && !titleLine3 })}
+              style={{
+                backgroundColor: textColor,
+              }}
               id="divider-line"
             ></div>
 
@@ -315,11 +374,19 @@ function RouteComponent() {
               id="bottom-area"
               style={{ display: hideBtnText && hideDisclaimer ? 'none' : 'flex' }}
             >
-              <div className={`btn-collect ${hideBtnText ? 'hidden' : ''}`} id="text-btn">
+              <div
+                className={`btn-collect ${hideBtnText ? 'hidden' : ''}`}
+                style={{ borderColor: textColor }}
+                id="text-btn"
+              >
                 {btnText}
               </div>
 
-              <div className={`watermark ${hideDisclaimer ? 'hidden' : 'flex'}`} id="watermark">
+              <div
+                className={`watermark ${hideDisclaimer ? 'hidden' : 'flex'}`}
+                style={{ color: textColor }}
+                id="watermark"
+              >
                 <div className="watermark-top" id="text-disc">
                   {disclaimer}
                 </div>

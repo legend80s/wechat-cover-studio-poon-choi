@@ -217,4 +217,42 @@
     height: 18px;
     fill: #ffffff;
   }
+
+  /* 1. 重置原生外观，画出外圈圆 */
+  .custom-color-picker {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid #ddd; /* 外圈边框颜色 */
+    border-radius: 50%; /* 关键：变圆 */
+    cursor: pointer;
+    background: none;
+    overflow: hidden; /* 防止内部颜色溢出 */
+    transition:
+      border-color 0.2s,
+      transform 0.1s;
+  }
+
+  .custom-color-picker:hover {
+    border-color: #e3001b; /* 悬浮时边框变色 */
+    transform: scale(1.05); /* 微微放大 */
+  }
+
+  /* 2. 消除内部默认的白色边框和包裹层 */
+  .custom-color-picker::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  .custom-color-picker::-webkit-color-swatch {
+    border: none;
+    border-radius: 50%; /* 关键：内部色块也要变圆 */
+  }
+
+  /* Firefox 兼容处理 */
+  .custom-color-picker::-moz-color-swatch {
+    border: none;
+    border-radius: 50%;
+  }
 }
