@@ -131,13 +131,13 @@ function RouteComponent() {
           <label htmlFor="input-top-en" className="mb-1">
             顶部标签 (英文)
           </label>
-          <input type="text" value={topLabelEn} onChange={(e) => setTopLabelEn(e.target.value)} />
+          <input type="text" id="input-top-en" value={topLabelEn} onChange={(e) => setTopLabelEn(e.target.value)} />
         </div>
         <div className="form-group">
           <label htmlFor="input-top-zh" className="mb-1">
             顶部标签 (中文)
           </label>
-          <input type="text" value={topLabelZh} onChange={(e) => setTopLabelZh(e.target.value)} />
+          <input type="text" id="input-top-zh" value={topLabelZh} onChange={(e) => setTopLabelZh(e.target.value)} />
         </div>
         <div className="form-group">
           <label htmlFor="input-title-1" className="mb-1">
