@@ -11,7 +11,6 @@ import { PaletteTheme } from '#/components/PaletteTheme.tsx'
 import { useLocalStorage } from '#/hooks/useLocalStorage.ts'
 import { useVisualViewportScale } from '#/hooks/useVisualViewportScale.ts'
 import { cn } from '#/lib/utils'
-import { json } from '@tanstack/react-start'
 
 export const Route = createFileRoute('/tietu-poster')({
   component: RouteComponent,
@@ -62,21 +61,24 @@ function RouteComponent() {
     btnText,
     disclaimer,
   } = config
-  const setFactory = (key: keyof Config) => (value: string) =>
+  const setFactory = (key: keyof Config) => (value: string) => {
     setConfig((config) => {
       // console.trace('set' + key + value)
-      // console.log(key, '=>', value)
+      // 点击一次颜色设置触发两次 log 无法解决
+      // console.log(key, '=>', value, config[key], config[key] === value)
+      // if (config[key] === value) {
+      //   console.error('same value, skip')
+      // return config
+      // }
       // console.log('config before', '=>', JSON.stringify(config))
       return { ...config, [key]: value }
     })
+  }
 
   // console.log('bgColor, textColor:', bgColor, textColor)
 
   const setTextColor = setFactory('textColor')
-  const setBgColor = (value: string) => {
-    // console.log('setBgColor inner', value)
-    setFactory('bgColor')(value)
-  }
+  const setBgColor = setFactory('bgColor')
   // console.log('render')
   const setTopLabelEn = setFactory('topLabelEn')
   const setTopLabelZh = setFactory('topLabelZh')
@@ -327,7 +329,7 @@ function RouteComponent() {
               id="input-bg-color"
               value={bgColor}
               onChange={(e) => {
-                console.log('setBgColor 1')
+                // console.log('setBgColor 1')
                 setBgColor(e.target.value)
               }}
               className="custom-color-picker inline-block rounded-full!"
@@ -345,7 +347,7 @@ function RouteComponent() {
               id="input-bg-color"
               value={bgColor}
               onChange={(e) => {
-                console.log('setBgColor 2')
+                // console.log('setBgColor 2')
                 setBgColor(e.target.value)
               }}
               className="rounded-full border border-gray-300 px-2 py-1"
@@ -402,7 +404,7 @@ function RouteComponent() {
         ) : (
           // 海报容器 (下载时截取此区域)
           <div
-            className="poster"
+            className="poster flex"
             id="poster"
             style={{
               backgroundColor: bgColor,

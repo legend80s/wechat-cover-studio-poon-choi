@@ -12,13 +12,13 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
   })
 
   const setValue = (value: T | ((val: T) => T)) => {
-    console.log('setValue')
+    // console.log('setValue')
     try {
       // const valueToStore = value instanceof Function ? value(storedValue) : value
       setStoredValue((config) => {
         const valueToStore = value instanceof Function ? value(config) : value
         window.localStorage.setItem(key, JSON.stringify(valueToStore))
-        console.log('set')
+        // console.log('save localStorage')
         // console.log('set', JSON.stringify(valueToStore))
 
         return valueToStore
