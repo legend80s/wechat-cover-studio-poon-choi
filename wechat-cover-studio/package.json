@@ -15,7 +15,7 @@
     "src/"
   ],
   "scripts": {
-    "dev": "vite dev --port 3280",
+    "dev": "vite dev --port 3280 --open",
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",

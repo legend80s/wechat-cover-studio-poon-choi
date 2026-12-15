@@ -112,11 +112,6 @@
     transform-origin: center;
   }
 
-  /* scrollbar thinner */
-  *::-webkit-scrollbar {
-    width: 4px;
-  }
-
   /* 顶部小字标签 */
   .top-label {
     font-size: 14px;
@@ -170,6 +165,11 @@
     font-weight: 500;
     line-height: 1.6;
     letter-spacing: 1px;
+
+    b,
+    strong {
+      color: palegoldenrod;
+    }
   }
 
   /* 底部元素容器 */

@@ -69,7 +69,7 @@ export function PaletteTheme({
     ]
 
   return (
-    <section className="form-group flex gap-2 flex-col  overflow-scroll border border-gray-300 rounded-md p-2">
+    <section className="scrollbar-thin form-group flex gap-2 flex-col  overflow-scroll border border-gray-300 rounded-md p-2">
       <span className="label">主题（{palette.length} 套）</span>
 
       <ClientOnly

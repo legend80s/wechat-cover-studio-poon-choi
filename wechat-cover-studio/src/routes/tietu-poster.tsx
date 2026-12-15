@@ -5,7 +5,7 @@ import html2canvas from 'html2canvas-pro'
 
 import './tietu-poster.css'
 import { Eye, EyeOff, Info } from 'lucide-react'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { LoadingText } from '#/components/LoadingText.tsx'
 import { PaletteTheme } from '#/components/PaletteTheme.tsx'
 import { useLocalStorage } from '#/hooks/useLocalStorage.ts'
@@ -447,12 +447,7 @@ function RouteComponent() {
                 flex: 1,
               }}
             >
-              {subtitle
-                .split('\n')
-                .filter((line) => line.trim() !== '')
-                .map((text) => {
-                  return <p key={text}>{text}</p>
-                })}
+              {parseMarkdownToReact(subtitle)}
             </div>
 
             <div
@@ -487,4 +482,26 @@ function RouteComponent() {
 
 function PosterSkeleton() {
   return <LoadingText className="absolute top-[40vh]">Loading poster preview...</LoadingText>
+}
+
+function parseMarkdownToReact(markdown: string) {
+  return markdown
+    .split('\n')
+    .filter((line) => line.trim() !== '')
+    .map((text) => {
+      return <p key={text}>{parseBold(text)}</p>
+    })
+}
+
+function parseBold(text: string) {
+  // 按 **...** 分割，保留分隔符
+  const parts = text.split(/(\*\*.*?\*\*)/g)
+
+  return parts.map((part) => {
+    const match = part.match(/^\*\*(.*?)\*\*$/)
+    if (match) {
+      return <strong key={match[1]}>{match[1]}</strong>
+    }
+    return <Fragment key={part}>{part}</Fragment>
+  })
 }
