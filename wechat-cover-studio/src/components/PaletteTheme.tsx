@@ -77,21 +77,35 @@ export function PaletteTheme({
       >
         <div className="flex gap-3">
           {palette.map(({ name, text, background, style }, index) => {
-            const activeStyle =
+            const active =
               isSameColor(currentBgColor, background) && isSameColor(currentColor, text)
-                ? {
-                    outline: '2px solid var(--primary)',
-                    outlineOffset: '1px',
-                  }
-                : {}
+            const activeStyle = active
+              ? {
+                  outline: '2px solid var(--primary)',
+                  outlineOffset: '1px',
+                }
+              : {}
+
+            const genId = (text: Color, background: Color) => `theme-btn-${text}-${background}`
+
+            if (active) {
+              setTimeout(() => {
+                // biome-ignore lint/style/noNonNullAssertion: <explanation>
+                scrollIntoView(document.getElementById(genId(text, background))!, {
+                  // behavior: 'instant',
+                })
+              })
+            }
 
             return (
               <button
                 key={name}
                 type="button"
-                onClick={() => {
+                id={genId(text, background)}
+                onClick={(event) => {
                   onBgColorChange(background)
                   onTextColorChange(text)
+                  scrollIntoView(event.currentTarget)
                 }}
                 style={{
                   backgroundColor: background,
@@ -111,4 +125,15 @@ export function PaletteTheme({
       </ClientOnly>
     </section>
   )
+}
+
+type Color = string
+
+function scrollIntoView(element: HTMLElement, opt?: ScrollIntoViewOptions) {
+  return element.scrollIntoView({
+    behavior: 'smooth',
+    // block: 'center',
+    inline: 'center',
+    ...opt,
+  })
 }
