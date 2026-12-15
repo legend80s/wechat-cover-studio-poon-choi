@@ -1,10 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { App } from '.'
+import { WechatCoverStudio } from '../components/WechatCoverStudio'
 
 export const Route = createFileRoute('/wechat-cover-studio')({
-  component: About,
+  component: WechatCoverStudio,
 })
-
-function About() {
-  return <App></App>
-}
