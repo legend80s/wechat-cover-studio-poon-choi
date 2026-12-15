@@ -1,6 +1,5 @@
-import { useState } from 'react'
-import { isSameColor } from '#/lib/color.ts'
 import { ClientOnly } from '@tanstack/react-router'
+import { isSameColor } from '#/lib/color.ts'
 import { LoadingText } from './LoadingText'
 
 export function PaletteTheme({
@@ -14,7 +13,6 @@ export function PaletteTheme({
   onBgColorChange: (color: string) => void
   onTextColorChange: (color: string) => void
 }) {
-  const [selected, setSelected] = useState<{ color?: string; bgColor?: string }>({})
   const palette: { name: string; background: string; text: string; style?: React.CSSProperties }[] =
     [
       {
@@ -61,11 +59,11 @@ export function PaletteTheme({
           backgroundRepeat: 'no-repeat',
         },
       },
-      // {
-      //   name: '故宫宫墙红5',
-      //   background: '#C0362B',
-      //   text: 'white',
-      // },
+      {
+        name: '庄严黑',
+        background: '#1d1b1b',
+        text: 'white',
+      },
     ]
 
   return (
@@ -94,7 +92,6 @@ export function PaletteTheme({
                 onClick={() => {
                   onBgColorChange(background)
                   onTextColorChange(text)
-                  setSelected({ color: text, bgColor: background })
                 }}
                 style={{
                   backgroundColor: background,
