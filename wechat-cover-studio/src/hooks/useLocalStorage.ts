@@ -1,15 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export function useLocalStorage<T>(key: string, initialValue: T) {
-  const [storedValue, setStoredValue] = useState<T>(() => {
+  const [storedValue, setStoredValue] = useState<T>(initialValue)
+  const [isLoaded, setIsLoaded] = useState(false)
+
+  useEffect(() => {
     try {
       const item = window.localStorage.getItem(key)
-      return item ? JSON.parse(item) : initialValue
+      if (item) {
+        setStoredValue(JSON.parse(item))
+      }
     } catch (error) {
-      console.error(error)
-      return initialValue
+      console.error('Oops reading from localStorage', error)
     }
-  })
+    setIsLoaded(true)
+  }, [key])
 
   const setValue = (value: T | ((val: T) => T)) => {
     // console.log('setValue')
@@ -29,5 +34,5 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
   }
   // console.log('storedValue:', storedValue)
 
-  return [storedValue, setValue] as const
+  return [storedValue, setValue, isLoaded] as const
 }
