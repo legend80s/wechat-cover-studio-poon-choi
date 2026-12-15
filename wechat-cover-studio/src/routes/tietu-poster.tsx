@@ -5,7 +5,7 @@ import html2canvas from 'html2canvas-pro'
 
 import './tietu-poster.css'
 import { Eye, EyeOff, Info } from 'lucide-react'
-import { Fragment, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import { LoadingText } from '#/components/LoadingText.tsx'
 import { PaletteTheme } from '#/components/PaletteTheme.tsx'
 import { useLocalStorage } from '#/hooks/useLocalStorage.ts'
@@ -26,29 +26,36 @@ type Config = {
   topLabelZh: string
   titleLine1: string
   titleLine2: string
+  titleLine2Color: string
   titleLine3: string
   subtitle: string
   btnText: string
   disclaimer: string
 }
 
+const defaultConfig: Config = {
+  bgColor: '#E3001B',
+  textColor: '#ffffff',
+  titleLine2Color: 'gold',
+  topLabelEn: 'TECH BRIEF',
+  topLabelZh: '技术科普',
+  titleLine1: 'AI时代非前端也人手安装一个',
+  titleLine2: 'Node.js',
+  titleLine3: '可以拒绝吗？',
+  subtitle: [
+    '前有 OpenClaw 后有 Claude Code 和 DeepSeek Harness。',
+    'OpenClaw：Node 24+，DSH 跑在 Node 工具链上，CC 的 Agent 调度也绕不开 JS',
+    '当年你笑前端切图仔，现在「不装」就被抛！',
+  ].join('\n'),
+  btnText: '值得珍藏',
+  disclaimer: '仅科普 无不良引导',
+}
+
 function RouteComponent() {
-  const [config, setConfig] = useLocalStorage<Config>('poon_choi_tietu_poster_config', {
-    bgColor: '#E3001B',
-    textColor: '#ffffff',
-    topLabelEn: 'TECH BRIEF',
-    topLabelZh: '技术科普',
-    titleLine1: 'AI时代非前端也人手安装一个',
-    titleLine2: 'Node.js',
-    titleLine3: '可以拒绝吗？',
-    subtitle: [
-      '前有 OpenClaw 后有 Claude Code 和 DeepSeek Harness。',
-      'OpenClaw：Node 24+，DSH 跑在 Node 工具链上，CC 的 Agent 调度也绕不开 JS',
-      '当年你笑前端切图仔，现在「不装」就被抛！',
-    ].join('\n'),
-    btnText: '值得珍藏',
-    disclaimer: '仅科普 无不良引导',
-  })
+  const [config, setConfig] = useLocalStorage<Config>(
+    'poon_choi_tietu_poster_config',
+    defaultConfig,
+  )
   const {
     textColor,
     bgColor,
@@ -56,6 +63,7 @@ function RouteComponent() {
     topLabelZh,
     titleLine1,
     titleLine2,
+    titleLine2Color = defaultConfig.titleLine2Color,
     titleLine3,
     subtitle,
     btnText,
@@ -84,6 +92,8 @@ function RouteComponent() {
   const setTopLabelZh = setFactory('topLabelZh')
   const setTitleLine1 = setFactory('titleLine1')
   const setTitleLine2 = setFactory('titleLine2')
+  const setTitleLine2Color = setFactory('titleLine2Color')
+  const inputTitle2ColorRef = useRef<HTMLInputElement>(null)
   const setTitleLine3 = setFactory('titleLine3')
   const setSubtitle = setFactory('subtitle')
   const setBtnText = setFactory('btnText')
@@ -234,9 +244,41 @@ function RouteComponent() {
           />
         </div>
         <div className="form-group">
-          <label htmlFor="input-title-2" className="mb-1">
-            主标题 第二行 (超大字号)
-          </label>
+          <div className="flex gap-4 mb-1 items-center text-sm justify-between">
+            <label htmlFor="input-title-2" className="">
+              主标题 第二行 (超大字号)
+            </label>
+
+            {/* <!-- 新增：右侧 16px 的文字颜色取色器 --> */}
+            <div className="flex items-center gap-1">
+              <label
+                htmlFor="input-title-2-color"
+                className="cursor-pointer whitespace-nowrap hover:underline underline-offset-4"
+                title={titleLine2Color}
+              >
+                颜色
+              </label>
+              <input
+                type="color"
+                id="input-title-2-color"
+                ref={inputTitle2ColorRef}
+                value={titleLine2Color}
+                onChange={(e) => setTitleLine2Color(e.target.value)}
+                style={{
+                  cursor: 'pointer',
+                  padding: 0,
+                  width: '2em',
+                }}
+              />
+              <button
+                type="button"
+                className="hover:underline underline-offset-4"
+                onClick={() => setTitleLine2Color(defaultConfig.titleLine2Color)}
+              >
+                重置颜色
+              </button>
+            </div>
+          </div>
           <input
             type="text"
             id="input-title-2"
@@ -421,7 +463,11 @@ function RouteComponent() {
               <div className={cn('title-line-1', { hidden: !titleLine1 })} id="text-title-1">
                 {titleLine1}
               </div>
-              <div className={cn('title-line-2', { hidden: !titleLine2 })} id="text-title-2">
+              <div
+                className={cn('title-line-2', { hidden: !titleLine2 })}
+                id="text-title-2"
+                style={{ color: titleLine2Color }}
+              >
                 {titleLine2}
               </div>
               <div className={cn('title-line-3', { hidden: !titleLine3 })} id="text-title-3">
@@ -481,7 +527,11 @@ function RouteComponent() {
 }
 
 function PosterSkeleton() {
-  return <LoadingText className="absolute top-[40vh]">Loading poster preview...</LoadingText>
+  return (
+    <LoadingText className="absolute top-[40vh] text-xl text-primary">
+      Loading poster preview...
+    </LoadingText>
+  )
 }
 
 function parseMarkdownToReact(markdown: string) {
