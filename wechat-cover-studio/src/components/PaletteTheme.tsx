@@ -88,14 +88,14 @@ export function PaletteTheme({
 
             const genId = (text: Color, background: Color) => `theme-btn-${text}-${background}`
 
-            if (active) {
-              setTimeout(() => {
-                // biome-ignore lint/style/noNonNullAssertion: <explanation>
-                scrollIntoView(document.getElementById(genId(text, background))!, {
-                  // behavior: 'instant',
-                })
-              })
-            }
+            // if (active) {
+            //   setTimeout(() => {
+            //     // biome-ignore lint/style/noNonNullAssertion: <explanation>
+            //     scrollIntoView(document.getElementById(genId(text, background))!, {
+            //       // behavior: 'instant',
+            //     })
+            //   }, 100)
+            // }
 
             return (
               <button

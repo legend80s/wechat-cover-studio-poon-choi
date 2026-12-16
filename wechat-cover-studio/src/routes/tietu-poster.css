@@ -125,6 +125,7 @@
   .main-title {
     display: flex;
     flex-direction: column;
+    /* font-family: "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif; */
   }
 
   .title-line-1 {
@@ -165,6 +166,7 @@
     font-weight: 500;
     line-height: 1.6;
     letter-spacing: 1px;
+    /* font-family: "LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif; */
 
     b,
     strong {
@@ -264,4 +266,21 @@
     border: none;
     border-radius: 50%;
   }
+}
+
+/* https://img.wemd.app/fonts/catalog.json */
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("https://img.wemd.app/fonts/wenkai/LXGWWenKai-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("https://img.wemd.app/fonts/wenkai/LXGWWenKai-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }

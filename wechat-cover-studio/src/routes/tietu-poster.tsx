@@ -6,8 +6,9 @@ import html2canvas from 'html2canvas-pro'
 import './tietu-poster.css'
 import { Eye, EyeOff, Info } from 'lucide-react'
 import { Fragment, useRef, useState } from 'react'
-import { LoadingText } from '#/components/LoadingText.tsx'
-import { PaletteTheme } from '#/components/PaletteTheme.tsx'
+import { type FontFamily, FontSelect } from '#/components/FontSelect'
+import { LoadingText } from '#/components/LoadingText'
+import { PaletteTheme } from '#/components/PaletteTheme'
 import { useLocalStorage } from '#/hooks/useLocalStorage.ts'
 import { useVisualViewportScale } from '#/hooks/useVisualViewportScale.ts'
 import { cn } from '#/lib/utils'
@@ -31,6 +32,7 @@ type Config = {
   subtitle: string
   btnText: string
   disclaimer: string
+  fontFamily: undefined | FontFamily
 }
 
 const defaultConfig: Config = {
@@ -49,6 +51,7 @@ const defaultConfig: Config = {
   ].join('\n'),
   btnText: '值得珍藏',
   disclaimer: '仅科普 无不良引导',
+  fontFamily: undefined,
 }
 
 function RouteComponent() {
@@ -68,19 +71,21 @@ function RouteComponent() {
     subtitle,
     btnText,
     disclaimer,
+    fontFamily,
   } = config
-  const setFactory = (key: keyof Config) => (value: string) => {
-    setConfig((config) => {
-      // console.trace('set' + key + value)
-      // 点击一次颜色设置触发两次 log 无法解决
-      // console.log(key, '=>', value, config[key], config[key] === value)
-      // if (config[key] === value) {
-      //   console.error('same value, skip')
-      // return config
-      // }
-      // console.log('config before', '=>', JSON.stringify(config))
-      return { ...config, [key]: value }
-    })
+  function setFactory<K extends keyof Config>(key: K) {
+    return (value: Config[K]) =>
+      setConfig((config) => {
+        // console.trace('set' + key + value)
+        // 点击一次颜色设置触发两次 log 无法解决
+        // console.log(key, '=>', value, config[key], config[key] === value)
+        // if (config[key] === value) {
+        //   console.error('same value, skip')
+        // return config
+        // }
+        // console.log('config before', '=>', JSON.stringify(config))
+        return { ...config, [key]: value }
+      })
   }
 
   // console.log('bgColor, textColor:', bgColor, textColor)
@@ -98,6 +103,8 @@ function RouteComponent() {
   const setSubtitle = setFactory('subtitle')
   const setBtnText = setFactory('btnText')
   const setDisclaimer = setFactory('disclaimer')
+  // const [fontFamily, setFontFamily] = useState<FontFamily>()
+  const setFontFamily = setFactory('fontFamily')
 
   // const [topLabelEn, setTopLabelEn] = useState('TECH BRIEF')
   // const [topLabelZh, setTopLabelZh] = useState('技术科普')
@@ -307,6 +314,9 @@ function RouteComponent() {
             onChange={(e) => handleSubtitleChange(e.target.value)}
           ></textarea>
         </div>
+
+        <FontSelect value={fontFamily} onChange={setFontFamily} />
+
         <div className="form-group">
           <div className="flex gap-2 mb-1">
             <label htmlFor="input-btn">左下角按钮</label>{' '}
@@ -459,7 +469,7 @@ function RouteComponent() {
               {topCombined}
             </div>
 
-            <div className="main-title">
+            <div className="main-title" style={{ fontFamily }}>
               <div className={cn('title-line-1', { hidden: !titleLine1 })} id="text-title-1">
                 {titleLine1}
               </div>
@@ -491,6 +501,7 @@ function RouteComponent() {
                 flexDirection: 'column',
                 justifyContent: 'space-around',
                 flex: 1,
+                fontFamily,
               }}
             >
               {parseMarkdownToReact(subtitle)}
