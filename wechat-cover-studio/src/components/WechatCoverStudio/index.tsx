@@ -425,7 +425,7 @@ export function WechatCoverStudio() {
               <LayoutPicker nCells={items.length} value={layout} onChange={setLayout} />
             )}
           </div>
-          <div className="mbs-5 gap-3 flex items-center justify-end">
+          <div className="gap-3 flex items-center justify-end">
             <button
               className="btn btn-primary"
               id="dlCover"

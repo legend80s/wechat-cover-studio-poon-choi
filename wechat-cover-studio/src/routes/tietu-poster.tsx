@@ -201,7 +201,7 @@ function RouteComponent() {
   const hideDisclaimer = !disclaimer || !showDisclaimer
 
   return (
-    <main className="tietu-poster">
+    <main className="tietu-poster h-screen">
       <form
         className="control-panel px-7 py-4"
         onSubmit={(e) => {
@@ -462,7 +462,7 @@ function RouteComponent() {
               backgroundColor: bgColor,
               color: textColor,
               flexDirection: 'column',
-              transform: `scale(${0.84 / devicePixelRatio})`,
+              transform: `scale(${0.88 / devicePixelRatio})`,
             }}
           >
             <div className={cn('top-label', { hidden: !topCombined })} id="text-top">
