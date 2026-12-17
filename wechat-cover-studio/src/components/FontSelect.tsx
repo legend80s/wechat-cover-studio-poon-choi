@@ -23,6 +23,12 @@ const FONT_OPTIONS: FontOption[] = [
     value: '"LXGW WenKai", "PingFang SC", "Microsoft YaHei", sans-serif' as FontFamily,
     image: 'https://img.wemd.app/fonts/previews/wenkai-light.png?v=2',
   },
+  // KaiTi
+  {
+    id: 'kaiti',
+    label: '楷体',
+    value: '"KaiTi", "PingFang SC", "Microsoft YaHei", sans-serif' as FontFamily,
+  },
 ]
 
 interface FontSelectProps {
@@ -114,7 +120,14 @@ export function FontSelect({ value, onChange }: FontSelectProps) {
                       alt={option.label}
                     />
                   ) : (
-                    <span className="text-xl">{option.label}</span>
+                    <span
+                      className="text-xl"
+                      style={{
+                        fontFamily: option.value,
+                      }}
+                    >
+                      {option.label}
+                    </span>
                   )}
                 </div>
 

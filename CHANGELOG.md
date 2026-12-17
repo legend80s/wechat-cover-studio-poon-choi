@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- feat(tietu): 主体文字可选择不同的 font family，目前支持：默认系统字体、霞鹜文楷
+- feat(tietu): 主体文字可选择不同 font family，目前支持：默认系统字体、霞鹜文楷、楷体
 
 ## [1.5.0] - 2026-12-15
 
