@@ -100,7 +100,7 @@
   /* 海报主容器 */
   .poster {
     width: 750px;
-    height: 1000px;
+    /* height: 1000px; */
     background-color: #e3001b; /* 经典正红色 */
     position: relative;
     padding: 60px 50px;

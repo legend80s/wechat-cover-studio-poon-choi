@@ -123,7 +123,7 @@ function RouteComponent() {
   // const [disclaimer, setDisclaimer] = useState('仅科普 无不良引导')
   const [showDisclaimer, setShowDisclaimer] = useState(true)
 
-  const { csrReady, scale: devicePixelRatio } = useVisualViewportScale()
+  const { csrReady } = useVisualViewportScale()
 
   // const [bgColor, setBgColor] = useState('whitesmoke')
   // const [textColor, setTextColor] = useState('white')
@@ -199,6 +199,10 @@ function RouteComponent() {
 
   const hideBtnText = !btnText || !showBtn
   const hideDisclaimer = !disclaimer || !showDisclaimer
+  const previewAreaRef = useRef<HTMLDivElement>(null)
+  const factor = previewAreaRef.current
+    ? Math.min((previewAreaRef.current?.getBoundingClientRect().height / 606) * 0.62, 0.97)
+    : 1
 
   return (
     <main className="tietu-poster h-screen">
@@ -306,7 +310,7 @@ function RouteComponent() {
         </div>
         <div className="form-group">
           <label htmlFor="input-subtitle" className="mb-1">
-            副标题 (可多行)
+            副标题 (可多行，**加粗**)
           </label>
           <textarea
             id="input-subtitle"
@@ -450,7 +454,7 @@ function RouteComponent() {
         </button>
       </form>
 
-      <div className="preview-area">
+      <div className="preview-area" ref={previewAreaRef}>
         {!csrReady ? (
           <PosterSkeleton />
         ) : (
@@ -462,7 +466,7 @@ function RouteComponent() {
               backgroundColor: bgColor,
               color: textColor,
               flexDirection: 'column',
-              transform: `scale(${0.88 / devicePixelRatio})`,
+              transform: `scale(${factor})`,
             }}
           >
             <div className={cn('top-label', { hidden: !topCombined })} id="text-top">

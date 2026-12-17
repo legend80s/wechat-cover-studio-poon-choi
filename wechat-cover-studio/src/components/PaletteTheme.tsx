@@ -132,7 +132,7 @@ type Color = string
 function scrollIntoView(element: HTMLElement, opt?: ScrollIntoViewOptions) {
   return element.scrollIntoView({
     behavior: 'smooth',
-    // block: 'center',
+    block: 'nearest',
     inline: 'center',
     ...opt,
   })
